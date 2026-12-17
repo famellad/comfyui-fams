@@ -69,3 +69,6 @@ def upscale_latent(samples, upscale_method, width, height):
     s = samples.copy()
     s["samples"] = comfy.utils.common_upscale(samples["samples"], width, height, upscale_method, "disabled")
     return s
+
+def snap(x: int, m: int = 32) -> int:
+    return max(m, (x + m // 2) // m * m)
